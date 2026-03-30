@@ -1,0 +1,5 @@
+yfinance==0.2.54
+pandas==2.2.3
+numpy==2.2.4
+PyYAML==6.0.2
+scipy==1.15.2

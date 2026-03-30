@@ -1,0 +1,84 @@
+# Stock Model Monitoring Configuration
+
+tickers:
+  # Large-cap US Equities
+  - AAPL
+  - MSFT
+  - GOOGL
+  - AMZN
+  - NVDA
+  - META
+  - TSLA
+  - BRK-B
+  - JPM
+  - JNJ
+  - V
+  - UNH
+  - XOM
+  - PG
+  - MA
+  - HD
+  - CVX
+  - MRK
+  - ABBV
+  - PEP
+  - KO
+  - AVGO
+  - COST
+  - WMT
+  - BAC
+  - LLY
+  - TMO
+  - CSCO
+  - ACN
+  - MCD
+  - ABT
+  - DHR
+  - NEE
+  - NKE
+  - TXN
+  - PM
+  - AMD
+  - INTC
+  - QCOM
+  - ORCL
+  # ETFs
+  - SPY
+  - QQQ
+  - IWM
+  - GLD
+  - SLV
+  - TLT
+  - HYG
+  - EFA
+  - EEM
+  - VNQ
+  - XLF
+  - XLK
+  - XLE
+  - XLV
+  - XLI
+  # Indices
+  - ^GSPC
+  - ^NDX
+  - ^DJI
+  - ^RUT
+  - ^VIX
+
+date_range:
+  start_date: "2023-01-01"
+  end_date: "2025-12-31"
+
+anomaly_detection:
+  price_zscore_threshold: 2.5     # Flag daily returns beyond N std devs
+  volume_zscore_threshold: 2.0    # Flag volume beyond M std devs from 30d rolling mean
+  rolling_window: 30              # Days for rolling mean/std calculation
+
+output_paths:
+  raw_data_dir: "data/"
+  anomalies_file: "data/anomalies.csv"
+  dashboard_file: "data/monitoring_dashboard.csv"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
